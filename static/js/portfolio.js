@@ -40,6 +40,8 @@ function iniciarCeu(capa) {
 
   function ajustarCeu() {
     const escala = Math.min(2, window.devicePixelRatio);
+    // A barra do navegador pode mudar a janela sem alterar o tamanho do céu.
+    if (largura === ceu.clientWidth && altura === ceu.clientHeight) return;
     largura = ceu.clientWidth;
     altura = ceu.clientHeight;
     ceu.width = largura * escala;
@@ -52,7 +54,7 @@ function iniciarCeu(capa) {
   }
 
   function iluminar(evento) {
-    if (reduzirMovimento.matches) return;
+    if (reduzirMovimento.matches || evento.pointerType === 'touch') return;
     cancelAnimationFrame(quadro);
     quadro = requestAnimationFrame(() => {
       if (evento.pageY >= altura) desenhar();
@@ -64,7 +66,8 @@ function iniciarCeu(capa) {
   window.addEventListener('resize', ajustarCeu);
   capa.addEventListener('pointerdown', iluminar);
   capa.addEventListener('pointermove', iluminar);
-  capa.addEventListener('pointerleave', () => {
+  capa.addEventListener('pointerleave', (evento) => {
+    if (evento.pointerType === 'touch') return;
     cancelAnimationFrame(quadro);
     desenhar();
   });
@@ -73,6 +76,7 @@ function iniciarCeu(capa) {
 function iniciarPaisagem() {
   const capa = document.querySelector('.summit');
   const titulo = capa.querySelector('.summit-title');
+  const paralaxe = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const secoes = Array.from(document.querySelectorAll('.portfolio-section'));
   const links = document.querySelectorAll('[data-nav-link]');
   const relogio = document.querySelector('[data-clock]');
@@ -92,7 +96,7 @@ function iniciarPaisagem() {
 
   let atual;
   function acompanharRolagem() {
-    const limite = window.innerHeight * 0.4;
+    const limite = (paralaxe.matches ? window.innerHeight : capa.offsetHeight) * 0.4;
     const ativa = secoes.find((secao) => secao.getBoundingClientRect().bottom > limite);
     if (ativa !== atual) {
       atual = ativa;
@@ -104,16 +108,18 @@ function iniciarPaisagem() {
         }
       }
     }
-    if (window.scrollY < capa.offsetHeight) {
-      const deslocamento = reduzirMovimento.matches ? 0 : window.scrollY * 0.4;
-      titulo.style.setProperty('--descent', deslocamento + 'px');
+    if (paralaxe.matches && window.scrollY < capa.offsetHeight) {
+      titulo.style.setProperty('--descent', Math.max(0, window.scrollY) * 0.4 + 'px');
     }
   }
 
   acompanharRolagem();
   window.addEventListener('scroll', acompanharRolagem, { passive: true });
   window.addEventListener('resize', acompanharRolagem);
-  reduzirMovimento.addEventListener('change', acompanharRolagem);
+  paralaxe.addEventListener('change', () => {
+    titulo.style.removeProperty('--descent');
+    acompanharRolagem();
+  });
 }
 
 function iniciarCatalogo(catalogo) {

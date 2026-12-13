@@ -43,8 +43,11 @@ function iniciarTinta(canvas) {
   function ajustar() {
     // A simulação independe da densidade de pixels do dispositivo.
     const escala = Math.min(0.35, 380 / Math.max(secao.clientWidth, secao.clientHeight));
-    largura = canvas.width = Math.max(2, Math.round(secao.clientWidth * escala));
-    altura = canvas.height = Math.max(2, Math.round(secao.clientHeight * escala));
+    const novaLargura = Math.max(2, Math.round(secao.clientWidth * escala));
+    const novaAltura = Math.max(2, Math.round(secao.clientHeight * escala));
+    if (largura === novaLargura && altura === novaAltura) return;
+    largura = canvas.width = novaLargura;
+    altura = canvas.height = novaAltura;
     imagem = contexto.createImageData(largura, altura);
     fundo = new Float32Array(largura * altura);
     tinta = new Float32Array(fundo.length);
@@ -117,11 +120,15 @@ function iniciarTinta(canvas) {
 
   function interagir(evento) {
     if (!visivel || !tinta || reduzirMovimento.matches || !evento.isPrimary) return;
+    // A rolagem nativa cancela o ponteiro antes do pointerup.
+    const toque = evento.pointerType === 'touch';
+    if (toque && evento.type !== 'pointerup') return;
+    if (!toque && evento.type === 'pointerup') return;
     const area = secao.getBoundingClientRect();
     const x = (evento.clientX - area.left) * largura / area.width;
     const y = (evento.clientY - area.top) * altura / area.height;
     const agora = performance.now();
-    if (evento.type === 'pointerdown') {
+    if (toque || evento.type === 'pointerdown') {
       agitar(x, y, 0.35, -0.65, true);
     } else if (anterior && agora - anterior.tempo < 150) {
       const dx = x - anterior.x;
@@ -157,6 +164,7 @@ function iniciarTinta(canvas) {
   }).observe(secao);
   secao.addEventListener('pointermove', interagir, { passive: true });
   secao.addEventListener('pointerdown', interagir, { passive: true });
+  secao.addEventListener('pointerup', interagir, { passive: true });
   secao.addEventListener('pointerleave', () => { anterior = null; });
   reduzirMovimento.addEventListener('change', () => { if (quadro) repousar(); });
 }

@@ -131,6 +131,17 @@ button {
   padding-block: 4px;
 }
 
+@media (pointer: coarse), (hover: none) {
+  .site-nav .nav-shell {
+    padding-block: 6px;
+  }
+
+  .site-nav.is-scrolled {
+    background: rgb(17 13 22 / 97%);
+    backdrop-filter: none;
+  }
+}
+
 .brand {
   justify-self: start;
   margin-left: -9px;
