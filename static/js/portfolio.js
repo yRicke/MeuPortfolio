@@ -1,5 +1,23 @@
 const reduzirMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 
+function estabilizarAlturaMovel() {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  const principal = document.querySelector('.site-main');
+  let largura;
+
+  // No celular, mostrar ou ocultar as barras pode alterar até o valor de 100svh.
+  // Só refazemos a medida ao girar o aparelho ou redimensionar a largura da janela.
+  function medir() {
+    if (largura === window.innerWidth) return;
+    largura = window.innerWidth;
+    const altura = getComputedStyle(principal).minHeight;
+    document.body.style.setProperty('--altura-tela', altura);
+  }
+
+  medir();
+  window.addEventListener('resize', medir);
+}
+
 function iniciarCeu(capa) {
   const ceu = capa.querySelector('.sky');
   const contexto = ceu.getContext('2d');
@@ -331,6 +349,7 @@ function adiarImagens() {
   areas.forEach((area) => observador.observe(area));
 }
 
+estabilizarAlturaMovel();
 adiarImagens();
 iniciarPaisagem();
 const catalogo = document.querySelector('[data-catalog]');

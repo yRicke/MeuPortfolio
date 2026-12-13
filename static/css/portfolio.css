@@ -3,7 +3,13 @@ html:has(.portfolio-page) {
 }
 
 .portfolio-page {
+  --altura-tela: 100svh;
+  overflow-x: clip;
   background: var(--night);
+}
+
+.portfolio-page .site-main {
+  min-height: 100svh;
 }
 
 .portfolio-section {
@@ -13,7 +19,7 @@ html:has(.portfolio-page) {
 
 /* O mesmo enquadramento nos dois planos deixa o nome passar atrás dos picos. */
 .summit {
-  min-height: max(520px, 100svh);
+  min-height: max(520px, var(--altura-tela));
   overflow: clip;
   background: var(--bg);
 }
@@ -22,7 +28,7 @@ html:has(.portfolio-page) {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: max(102%, 184.6svh);
+  width: max(102%, calc(var(--altura-tela) * 1.846));
   height: 86%;
   transform: translateX(-50%);
   pointer-events: none;
@@ -77,7 +83,7 @@ html:has(.portfolio-page) {
 }
 
 .summit-title p {
-  margin-bottom: clamp(20px, 3.4svh, 48px);
+  margin-bottom: clamp(20px, calc(var(--altura-tela) * 0.034), 48px);
   font-size: clamp(0.7rem, 0.91vw, 1rem);
   letter-spacing: 0.24em;
 }
@@ -85,7 +91,7 @@ html:has(.portfolio-page) {
 .summit h1 {
   margin: 0;
   text-transform: uppercase;
-  font: 400 min(14.1vw, 24svh)/1 Anton, Impact, sans-serif;
+  font: 400 min(14.1vw, calc(var(--altura-tela) * 0.24))/1 Anton, Impact, sans-serif;
   letter-spacing: -0.033em;
   word-spacing: 0.035em;
   white-space: nowrap;
@@ -107,7 +113,7 @@ html:has(.portfolio-page) {
 .summit-foot {
   position: absolute;
   z-index: 2;
-  inset: auto var(--gutter) clamp(30px, 5svh, 74px);
+  inset: auto var(--gutter) clamp(30px, calc(var(--altura-tela) * 0.05), 74px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -149,11 +155,11 @@ html:has(.portfolio-page) {
 
 /* Projetos */
 .works {
-  --poster-width: min(28vw, 40svh, 500px);
+  --poster-width: min(28vw, calc(var(--altura-tela) * 0.4), 500px);
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
-  padding: max(100px, 12svh) 0 8svh;
+  min-height: var(--altura-tela);
+  padding: max(100px, calc(var(--altura-tela) * 0.12)) 0 calc(var(--altura-tela) * 0.08);
   background: radial-gradient(ellipse at center, var(--projects), transparent 66%);
   overflow: clip;
 }
@@ -162,7 +168,7 @@ html:has(.portfolio-page) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 var(--gutter) 4svh;
+  padding: 0 var(--gutter) calc(var(--altura-tela) * 0.04);
 }
 
 .works-heading h2 {
@@ -404,7 +410,7 @@ html:has(.portfolio-page) {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: clamp(28px, 5svh, 64px) auto 0;
+  margin: clamp(28px, calc(var(--altura-tela) * 0.05), 64px) auto 0;
   width: min(95%, 980px);
   padding-inline: 1rem;
   text-align: center;
@@ -451,8 +457,8 @@ html:has(.portfolio-page) {
   isolation: isolate;
   display: grid;
   align-content: center;
-  min-height: 100svh;
-  padding: clamp(122px, 13svh, 190px) var(--gutter) clamp(84px, 11svh, 160px);
+  min-height: var(--altura-tela);
+  padding: clamp(122px, calc(var(--altura-tela) * 0.13), 190px) var(--gutter) clamp(84px, calc(var(--altura-tela) * 0.11), 160px);
   overflow: hidden;
 }
 
@@ -549,8 +555,8 @@ html:has(.portfolio-page) {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: max(620px, 96svh);
-  padding: 10svh var(--gutter) 32px;
+  min-height: max(620px, calc(var(--altura-tela) * 0.96));
+  padding: calc(var(--altura-tela) * 0.1) var(--gutter) 32px;
   text-align: center;
   color: var(--ink);
   background: var(--night);
@@ -617,7 +623,7 @@ html:has(.portfolio-page) {
   .landscape {
     width: 100%;
     height: 46.6vw;
-    top: calc(45svh - 16.3vw);
+    top: calc(var(--altura-tela) * 0.45 - 16.3vw);
   }
 }
 
@@ -638,7 +644,7 @@ html:has(.portfolio-page) {
 
 @media (max-aspect-ratio: 6/5) {
   .landscape {
-    width: 156.65svh;
+    width: calc(var(--altura-tela) * 1.5665);
     height: 73%;
   }
 
@@ -647,7 +653,7 @@ html:has(.portfolio-page) {
   }
 
   .works {
-    --poster-width: min(45vw, 41svh);
+    --poster-width: min(45vw, calc(var(--altura-tela) * 0.41));
   }
 }
 
@@ -674,13 +680,13 @@ html:has(.portfolio-page) {
   }
 
   .works {
-    --poster-width: min(61vw, 44svh);
-    padding: 94px 0 8svh;
-    min-height: min(100svh, 175vw);
+    --poster-width: min(61vw, calc(var(--altura-tela) * 0.44));
+    padding: 94px 0 calc(var(--altura-tela) * 0.08);
+    min-height: min(var(--altura-tela), 175vw);
   }
 
   .works-heading {
-    padding-bottom: 6svh;
+    padding-bottom: calc(var(--altura-tela) * 0.06);
   }
 
   .works-heading h2 {
@@ -755,8 +761,8 @@ html:has(.portfolio-page) {
   }
 
   .contact {
-    min-height: max(660px, 90svh);
-    padding-top: 9svh;
+    min-height: max(660px, calc(var(--altura-tela) * 0.9));
+    padding-top: calc(var(--altura-tela) * 0.09);
     padding-bottom: 12px;
   }
 
@@ -772,11 +778,11 @@ html:has(.portfolio-page) {
 
   .summit-title p {
     font-size: clamp(0.6rem, 2.5vw, 0.82rem);
-    margin-bottom: 2.8svh;
+    margin-bottom: calc(var(--altura-tela) * 0.028);
   }
 
   .summit h1 {
-    font-size: min(27vw, 15svh);
+    font-size: min(27vw, calc(var(--altura-tela) * 0.15));
     line-height: 1.01;
     white-space: normal;
   }
@@ -787,7 +793,7 @@ html:has(.portfolio-page) {
 
   .landscape {
     height: 72%;
-    width: max(154.5svh, 803px);
+    width: max(calc(var(--altura-tela) * 1.545), 803px);
   }
 }
 
