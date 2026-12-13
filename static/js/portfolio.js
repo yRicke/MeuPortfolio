@@ -9,12 +9,15 @@ function estabilizarAlturaMovel() {
   // Só refazemos a medida ao girar o aparelho ou redimensionar a largura da janela.
   function medir() {
     if (largura === window.innerWidth) return;
-    largura = window.innerWidth;
     const altura = getComputedStyle(principal).minHeight;
+    // O WebKit pode iniciar o primeiro layout com a área visível zerada.
+    if (!(parseFloat(altura) > 0)) return;
+    largura = window.innerWidth;
     document.body.style.setProperty('--altura-tela', altura);
   }
 
-  medir();
+  requestAnimationFrame(medir);
+  window.addEventListener('pageshow', medir);
   window.addEventListener('resize', medir);
 }
 
