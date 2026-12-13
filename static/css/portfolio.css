@@ -77,24 +77,9 @@ html:has(.portfolio-page) {
 }
 
 .summit-title p {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5em;
   margin-bottom: clamp(20px, 3.4svh, 48px);
   font-size: clamp(0.7rem, 0.91vw, 1rem);
   letter-spacing: 0.24em;
-}
-
-.summit-title p::before,
-.summit-title p::after,
-.bio-content h2::before {
-  content: "";
-  display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
-  background: var(--primary-strong);
-  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
 }
 
 .summit h1 {
@@ -476,6 +461,9 @@ html:has(.portfolio-page) {
 }
 
 .bio-content h2::before {
+  content: "";
+  display: inline-block;
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
   background: var(--primary);
   width: 1.65em;
   height: 1.65em;
@@ -738,7 +726,6 @@ html:has(.portfolio-page) {
 
   .summit-title p {
     font-size: clamp(0.6rem, 2.5vw, 0.82rem);
-    gap: 1em;
     margin-bottom: 2.8svh;
   }
 

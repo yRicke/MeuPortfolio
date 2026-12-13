@@ -4,6 +4,8 @@ function iniciarCeu(capa) {
   const ceu = capa.querySelector('.sky');
   const contexto = ceu.getContext('2d');
   if (!contexto) return;
+  // Reserve espaço para o raio máximo de cada estrela iluminada.
+  const margem = 3;
   const estrelas = Array.from({ length: 120 }, () => ({
     x: Math.random(),
     y: Math.random(),
@@ -18,8 +20,8 @@ function iniciarCeu(capa) {
     contexto.clearRect(0, 0, largura, altura);
     const alcance = Math.min(180, largura * 0.2);
     for (const estrela of estrelas) {
-      const px = estrela.x * largura;
-      const py = estrela.y * altura;
+      const px = margem + estrela.x * (largura - 2 * margem);
+      const py = margem + estrela.y * (altura - 2 * margem);
       const distancia = x === undefined ? alcance : Math.hypot(px - x, py - y);
       const luz = Math.max(0, 1 - distancia / alcance);
       if (luz > 0) {
@@ -52,7 +54,10 @@ function iniciarCeu(capa) {
   function iluminar(evento) {
     if (reduzirMovimento.matches) return;
     cancelAnimationFrame(quadro);
-    quadro = requestAnimationFrame(() => desenhar(evento.clientX, evento.pageY));
+    quadro = requestAnimationFrame(() => {
+      if (evento.pageY >= altura) desenhar();
+      else desenhar(evento.clientX, evento.pageY);
+    });
   }
 
   ajustarCeu();
