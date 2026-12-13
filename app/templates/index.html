@@ -5,272 +5,136 @@
 {% block body_class %}portfolio-page{% endblock %}
 
 {% block extra_head %}
-<link rel="stylesheet" href="{% static 'css/preloader.css' %}?v=3">
-<link rel="stylesheet" href="{% static 'css/cover.css' %}?v=3">
-<script src="{% static 'js/preloader.js' %}?v=3"></script>
-{% endblock %}
-
-{% block preloader %}
-<div class="page-preloader" data-page-preloader>
-    <video
-        class="preloader-video"
-        data-preloader-video
-        data-src="{% static 'videos/hv-preloader.webm' %}?v=3"
-        preload="none"
-        autoplay
-        muted
-        playsinline
-        disablepictureinpicture
-        disableremoteplayback
-        tabindex="-1"
-        aria-hidden="true"
-    ></video>
-    <div class="preloader-progress" data-preloader-progress role="progressbar"
-         aria-label="Carregando portfólio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="preloader-progress-caption" aria-hidden="true">
-            <span>Carregando portfólio</span>
-            <span class="preloader-percentage" data-preloader-percentage>0%</span>
-        </div>
-        <div class="preloader-progress-track" aria-hidden="true">
-            <span class="preloader-progress-fill" data-preloader-progress-fill></span>
-        </div>
-    </div>
-</div>
-<script>window.preloaderCapa?.montar();</script>
+<link rel="preload" as="font" href="{% static 'fonts/anton-latin-400-normal.woff2' %}" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/portfolio.css' %}?v=1">
+<noscript><style>.outside-view img { display: block; }</style></noscript>
 {% endblock %}
 
 {% block extra_scripts %}
-<script src="{% static 'js/cover.js' %}?v=3" defer></script>
+<script src="{% static 'js/portfolio.js' %}?v=1" defer></script>
 {% endblock %}
 
 {% block content %}
-<div data-portfolio-page>
-    <section class="portfolio-section cover-section" id="inicio" data-section="inicio">
-        <div class="cover-grid" aria-hidden="true"></div>
-        <div class="cover-orbit cover-orbit-one" data-cover-orbit></div>
-        <div class="cover-orbit cover-orbit-two" data-cover-orbit></div>
-
-        <div class="cover-content">
-            <div class="cover-copy" data-cover-position>
-                <div class="cover-logo-anchor" aria-hidden="true">
-                    <div class="cover-logo-tilt" data-cover-logo-tilt>
-                        <img
-                            class="cover-logo-watermark"
-                            src="{% static 'images/logo-hv-grafite.webp' %}"
-                            alt=""
-                            data-hero-logo
-                        >
-                    </div>
-                </div>
-                <p class="eyebrow" data-hero-item>Portfólio independente / 2026</p>
-                <h1 class="cover-title" data-cover-title aria-label="Henrique Vieira, desenvolvedor full-stack">
-                    <span data-hero-line>Henrique</span>
-                    <span data-hero-line>Vieira</span>
-                </h1>
-                <div class="cover-summary" data-hero-item>
-                    <p>
-                        Desenvolvedor full-stack transformando ideias em produtos digitais
-                        claros, rápidos e feitos para durar.
-                    </p>
-                    <span class="cover-edition">DEV / 01</span>
-                </div>
-            </div>
-
-            <div class="cover-art-position" data-cover-art>
-            <figure class="cover-art" data-cover-project-tilt>
-                {% if projeto_destaque %}
-                <a
-                    class="cover-art-link"
-                    href="{% url 'detalhe_projeto' projeto_destaque.id %}"
-                    aria-label="Abrir projeto em destaque: {{ projeto_destaque.titulo }}"
-                >
-                {% endif %}
-                <div class="cover-art-frame" data-image-frame>
-                    <span class="cover-card-label" aria-hidden="true">
-                        <b>01</b>
-                        <small>Projeto / destaque</small>
-                    </span>
-                    <span class="card-frame-lines" aria-hidden="true"></span>
-                    {% if projeto_destaque and projeto_destaque.capa %}
-                    <img
-                        src="{{ projeto_destaque.capa.url }}"
-                        alt="Capa do projeto {{ projeto_destaque.titulo }}"
-                        data-project-image
-                    >
-                    {% endif %}
-                    <div class="image-fallback" aria-hidden="true">
-                        <span>HV</span>
-                        <small>FULL / STACK</small>
-                    </div>
-                    <div class="cover-art-shade"></div>
-                </div>
-                <figcaption>
-                    <span>Projeto em destaque</span>
-                    <strong>{% if projeto_destaque %}{{ projeto_destaque.titulo }}{% else %}Em construção{% endif %}</strong>
-                </figcaption>
-                {% if projeto_destaque %}
-                </a>
-                {% endif %}
-            </figure>
-            </div>
-
-            <div class="cover-motion-control" data-cover-motion hidden>
-                <button type="button" class="cover-motion-toggle" aria-pressed="false">
-                    <svg width="16" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                         stroke-width="1.5" aria-hidden="true" focusable="false">
-                        <rect x="6" y="2" width="12" height="20" rx="2" transform="rotate(-12 12 12)"></rect>
-                        <path d="M10 18h3" transform="rotate(-12 12 12)"></path>
-                    </svg>
-                    <span data-cover-motion-label>Ativar inclinação</span>
-                </button>
-                <span class="cover-motion-status" data-cover-motion-status role="status" aria-live="polite"></span>
-            </div>
-        </div>
-
-        <a class="scroll-cue" href="#projetos" data-anchor-link data-hero-item>
-            <span>Explore os projetos</span>
-            <i aria-hidden="true"></i>
+<section class="portfolio-section summit" id="inicio" aria-labelledby="name">
+    <picture class="landscape">
+        <source media="(max-width: 700px)" srcset="{% static 'images/serra-hv-mobile.webp' %}">
+        <img src="{% static 'images/serra-hv.webp' %}" alt="" fetchpriority="high" width="1837" height="856">
+    </picture>
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <header class="summit-title">
+        <p class="eyebrow">Desenvolvedor Full-Stack</p>
+        <h1 id="name"><span>Henrique</span> <span>Vieira</span></h1>
+    </header>
+    <div class="landscape ridge" aria-hidden="true"></div>
+    <div class="summit-foot">
+        <a href="#projetos" class="explore">
+            <span class="circle">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>
+            </span>
+            Explorar projetos
         </a>
-    </section>
+        <div class="local-time">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+                <path d="M2 12h20M4 6.5q8 4 16 0M4 17.5q8-4 16 0"/>
+            </svg>
+            Brasil <time data-clock></time>
+        </div>
+    </div>
+</section>
 
-    <section class="portfolio-section projects-section" id="projetos" data-section="projetos" data-horizontal-section>
-        <div class="section-curtain projects-curtain" data-section-curtain aria-hidden="true"></div>
-        <div class="projects-pin">
-            <header class="projects-heading">
-                <div>
-                    <p class="eyebrow">Trabalhos selecionados</p>
-                    <h2>Projetos <sup>{{ projetos|length|stringformat:"02d" }}</sup></h2>
-                </div>
-                <p>Role para explorar <span aria-hidden="true">→</span></p>
-            </header>
+<section class="portfolio-section works" id="projetos" aria-labelledby="works-title">
+    <header class="works-heading">
+        <h2 id="works-title" data-reveal>Projetos<sup>{{ projetos|length|stringformat:"02d" }}</sup></h2>
+        {% if projetos %}
+        <div class="mode" role="group" aria-label="Visualização dos projetos" hidden>
+            <button type="button" aria-pressed="true" data-mode="galeria">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="1"/><path d="M3 6v12M21 6v12"/></svg>
+                Galeria
+            </button>
+            <button type="button" aria-pressed="false" data-mode="lista">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+                Lista
+            </button>
+        </div>
+        {% endif %}
+    </header>
 
-            {% if projetos %}
-            <div class="projects-viewport" data-projects-viewport>
-                <div class="projects-track" data-projects-track>
-                    {% for projeto in projetos %}
-                    <article class="project-slide" data-project-card>
-                        <a
-                            class="project-link"
-                            href="{% url 'detalhe_projeto' projeto.id %}"
-                            aria-label="Abrir projeto {{ projeto.titulo }}"
-                        >
-                            <div class="project-media" data-image-frame>
-                                <span class="project-card-label" aria-hidden="true">
-                                    <b>{{ forloop.counter|stringformat:"02d" }}</b>
-                                    <small>HV / projeto</small>
-                                </span>
-                                <span class="card-frame-lines" aria-hidden="true"></span>
-                                {% if projeto.capa %}
-                                <img
-                                    src="{{ projeto.capa.url }}"
-                                    alt="Capa de {{ projeto.titulo }}"
-                                    loading="lazy"
-                                    data-project-image
-                                >
-                                {% endif %}
-                                <div class="image-fallback" aria-hidden="true">
-                                    <span>{{ forloop.counter|stringformat:"02d" }}</span>
-                                    <small>HENRIQUE VIEIRA</small>
-                                </div>
-                                <div class="project-overlay">
-                                    <span class="project-open">Ver projeto <i aria-hidden="true">{% include "partials/icone_seta_diagonal.html" %}</i></span>
-                                    <h3>{{ projeto.titulo }}</h3>
-                                </div>
-                            </div>
-                            <footer class="project-meta">
-                                <span>{{ forloop.counter|stringformat:"02d" }}</span>
-                                <p>{{ projeto.titulo }}</p>
-                                <time datetime="{{ projeto.data_criacao|date:'Y-m-d' }}">{{ projeto.data_criacao|date:"Y" }}</time>
-                            </footer>
-                        </a>
-                        {% if user.is_authenticated %}
-                        <a class="project-edit" href="{% url 'editar_projeto' projeto.id %}">Editar</a>
+    {% if projetos %}
+    <div class="catalog" data-catalog data-featured="{{ projeto_destaque.id }}">
+        <ol class="collection outside-view" id="collection">
+            {% for projeto in projetos %}
+            <li class="work" data-project-card="{{ projeto.id }}">
+                <a class="work-link" href="{% url 'detalhe_projeto' projeto.id %}" aria-label="Abrir projeto {{ projeto.titulo }}">
+                    <span class="work-number">{{ forloop.counter|stringformat:"02d" }}</span>
+                    <span class="poster" data-image-frame>
+                        <span class="poster-back" aria-hidden="true">{{ projeto.titulo }}</span>
+                        {% if projeto.capa %}
+                        <img src="{{ projeto.capa.url }}" loading="lazy" alt="" data-project-image draggable="false">
                         {% endif %}
-                    </article>
-                    {% endfor %}
-
-                    <a
-                        class="projects-end"
-                        href="mailto:henriquevieiraperes@gmail.com?subject=Novo%20projeto"
-                        aria-label="Entrar em contato para criar o próximo projeto"
-                    >
-                        <span>Fim da seleção</span>
-                        <strong>Vamos criar<br>o próximo?</strong>
-                        <i class="projects-end-arrow" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <path d="M5 5h14v14M19 5 5 19"></path>
-                            </svg>
-                        </i>
-                    </a>
-                </div>
-            </div>
-            {% else %}
-            <div class="projects-empty">Novos projetos estão a caminho.</div>
+                    </span>
+                    <h3>{{ projeto.titulo }}</h3>
+                    {% include "partials/icone_seta_diagonal.html" %}
+                </a>
+                {% if user.is_authenticated %}
+                <a class="work-edit" href="{% url 'editar_projeto' projeto.id %}">Editar</a>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+        <div class="gallery-caption" hidden>
+            {% if projetos|length > 1 %}
+            <button class="circle" type="button" data-step="-1" aria-controls="collection" aria-label="Projeto anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+            </button>
             {% endif %}
-
-            <div class="projects-progress" aria-hidden="true">
-                <span data-project-progress></span>
-            </div>
-        </div>
-    </section>
-
-    <section class="portfolio-section about-section" id="sobre" data-section="sobre">
-        <div class="section-curtain about-curtain" data-section-curtain aria-hidden="true"></div>
-        <div class="about-backdrop" aria-hidden="true">
-            <div class="about-backdrop-frame">
-                <picture>
-                    <source
-                        media="(max-width: 768px)"
-                        srcset="{% static 'images/about-hv-bg-mobile.webp' %}"
-                    >
-                    <img src="{% static 'images/about-hv-bg.webp' %}" alt="">
-                </picture>
-                <span class="about-backdrop-shade"></span>
-            </div>
-        </div>
-        <div class="about-marquee" aria-hidden="true" data-about-marquee>
-            SOBRE — SOBRE — SOBRE — SOBRE —
-        </div>
-
-        <div class="about-shell">
-            <header class="about-heading" data-reveal>
-                <p class="eyebrow">Sobre / contato</p>
-                <h2>Construo o que<br>precisa existir.</h2>
-            </header>
-
-            <div class="about-content">
-                <div class="about-statement" data-reveal>
-                    <p>
-                        Sou <strong>Henrique Vieira</strong>, técnico em Desenvolvimento de
-                        Sistemas e desenvolvedor full-stack. Uno engenharia, interface e
-                        visão de produto para entregar sistemas que funcionam no mundo real.
-                    </p>
-                    <p>
-                        Minha experiência passa por Django, APIs, bancos de dados,
-                        automação e robótica competitiva — sempre com simplicidade,
-                        desempenho e manutenção em primeiro plano.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="about-contact" data-reveal>
-                <p>Tem uma ideia em mente?</p>
-                <a href="mailto:henriquevieiraperes@gmail.com">
-                    Vamos conversar <span aria-hidden="true">{% include "partials/icone_seta_diagonal.html" %}</span>
+            <div aria-live="polite" aria-atomic="true">
+                <span class="eyebrow"><span data-position></span> / {{ projetos|length|stringformat:"02d" }}</span>
+                <a data-selected-link>
+                    <span data-selected-title></span>
+                    {% include "partials/icone_seta_diagonal.html" %}
                 </a>
             </div>
-
-            <footer class="about-footer">
-                <span>© 2026 Henrique Vieira</span>
-                <nav aria-label="Redes sociais">
-                    <a href="https://www.linkedin.com/in/henrique-vieira-274213362" target="_blank" rel="noopener">LinkedIn {% include "partials/icone_seta_diagonal.html" %}</a>
-                    <a href="https://www.instagram.com/henrique.v07/" target="_blank" rel="noopener">Instagram {% include "partials/icone_seta_diagonal.html" %}</a>
-                    <a href="mailto:henriquevieiraperes@gmail.com">E-mail {% include "partials/icone_seta_diagonal.html" %}</a>
-                </nav>
-                <a href="#inicio" data-anchor-link>Voltar ao topo ↑</a>
-            </footer>
+            {% if projetos|length > 1 %}
+            <button class="circle" type="button" data-step="1" aria-controls="collection" aria-label="Próximo projeto">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
+            </button>
+            {% endif %}
         </div>
-    </section>
-</div>
+    </div>
+    {% else %}
+    <p class="works-empty">Novos projetos estão a caminho.</p>
+    {% endif %}
+</section>
+
+<section class="portfolio-section biography" id="sobre" aria-labelledby="about-title">
+    <div class="bio-content">
+        <h2 class="eyebrow" id="about-title">Sobre mim</h2>
+        <div>
+            <p class="bio-lead" data-reveal>Sou Henrique Vieira. Meu trabalho vai <em>da interface à robótica.</em></p>
+            <div class="bio-text" data-reveal>
+                <p>Sou técnico em Desenvolvimento de Sistemas. Uso Django, APIs e bancos de dados para criar produtos como marketplaces, plataformas de ensino e sistemas de gestão.</p>
+                <p>Também tenho experiência em robótica competitiva. No Genius Embarcado, conectei um Arduino ao navegador para que cada jogador pudesse usar botões físicos durante a partida.</p>
+            </div>
+        </div>
+    </div>
+    <footer class="contact">
+        <picture class="about-backdrop outside-view">
+            <source media="(max-width: 650px)" srcset="{% static 'images/about-hv-bg-mobile.webp' %}">
+            <img src="{% static 'images/about-hv-bg.webp' %}" alt="" loading="lazy">
+        </picture>
+        <a class="contact-title" href="mailto:henriquevieiraperes@gmail.com?subject=Novo%20projeto" data-reveal>
+            Vamos conversar {% include "partials/icone_seta_diagonal.html" %}
+        </a>
+        <div class="closing">
+            <span>© {% now "Y" %} Henrique Vieira</span>
+            <nav aria-label="Redes sociais">
+                <a href="https://www.linkedin.com/in/henrique-vieira-274213362" target="_blank" rel="noopener">LinkedIn {% include "partials/icone_seta_diagonal.html" %}</a>
+                <a href="https://www.instagram.com/henrique.v07/" target="_blank" rel="noopener">Instagram {% include "partials/icone_seta_diagonal.html" %}</a>
+                <a href="mailto:henriquevieiraperes@gmail.com">E-mail {% include "partials/icone_seta_diagonal.html" %}</a>
+            </nav>
+            <a href="#inicio">Voltar ao topo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></a>
+        </div>
+    </footer>
+</section>
 {% endblock %}

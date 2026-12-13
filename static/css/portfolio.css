@@ -1,0 +1,790 @@
+html:has(.portfolio-page) {
+  scroll-padding-top: 0;
+}
+
+.portfolio-page {
+  background: var(--night);
+}
+
+.portfolio-section {
+  position: relative;
+  isolation: isolate;
+}
+
+/* O mesmo enquadramento nos dois planos deixa o nome passar atrás dos picos. */
+.summit {
+  min-height: max(520px, 100svh);
+  overflow: clip;
+  background: var(--bg);
+}
+
+.landscape {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: max(102%, 184.6svh);
+  height: 86%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: hue-rotate(-24deg) saturate(0.82);
+  mask-image: linear-gradient(transparent, black 28%);
+}
+
+.landscape img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 72%;
+}
+
+.ridge {
+  background: url("../images/serra-hv.webp") 50% 72% / cover;
+  mask-image: none;
+  clip-path: polygon(
+    0 41.5%, 1% 43%, 2.3% 41.3%, 3.5% 42%, 5.9% 37.4%, 7.5% 38%,
+    8.3% 36.9%, 10% 38.5%, 12.1% 37.6%, 13.5% 36%, 15% 35.1%,
+    17.5% 38%, 18.7% 42.7%, 19.5% 42.3%, 22.6% 46.1%, 24.2% 45.4%,
+    27% 51%, 30% 53.5%, 33.4% 50.6%, 37% 53%, 38% 51.8%, 42% 57%,
+    49% 55.5%, 53% 59%, 62% 55%, 64% 54%, 67% 48.9%, 69% 51%,
+    72% 48.2%, 75.4% 43.9%, 78% 47%, 81% 43.3%, 82% 44%, 85.8% 36.5%,
+    87.8% 37.4%, 89.7% 40.7%, 91.5% 39%, 94% 41%, 96.5% 44%,
+    98.2% 42.5%, 100% 44%, 100% 100%, 0 100%
+  );
+}
+
+.summit::after {
+  content: "";
+  position: absolute;
+  inset: 75% 0 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, rgb(17 13 22 / 74%) 76%, var(--night));
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 50%;
+  pointer-events: none;
+}
+
+.summit-title {
+  position: absolute;
+  width: 100%;
+  bottom: 51%;
+  text-align: center;
+  transform: translateY(var(--descent, 0px));
+}
+
+.summit-title p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5em;
+  margin-bottom: clamp(20px, 3.4svh, 48px);
+  font-size: clamp(0.7rem, 0.91vw, 1rem);
+  letter-spacing: 0.24em;
+}
+
+.summit-title p::before,
+.summit-title p::after,
+.bio-content h2::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  background: var(--primary-strong);
+  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+}
+
+.summit h1 {
+  margin: 0;
+  text-transform: uppercase;
+  font: 400 min(14.1vw, 24svh)/1 Anton, Impact, sans-serif;
+  letter-spacing: -0.033em;
+  word-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.summit h1 span {
+  display: inline-block;
+  animation: rise 0.95s var(--ease) backwards;
+}
+
+.summit h1 span + span {
+  animation-delay: 0.09s;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.25em); }
+}
+
+.summit-foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto var(--gutter) clamp(30px, 5svh, 74px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.explore,
+.local-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.explore:hover svg {
+  animation: nudge 0.55s var(--ease);
+}
+
+@keyframes nudge {
+  45% { transform: translateY(5px); }
+}
+
+.local-time {
+  gap: 10px;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.local-time svg {
+  width: 19px;
+  stroke-width: 1.35;
+  transform: rotate(-24deg);
+}
+
+.local-time time {
+  color: var(--muted);
+}
+
+/* Projetos */
+.works {
+  --poster-width: min(28vw, 40svh, 500px);
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: max(100px, 12svh) 0 8svh;
+  background: radial-gradient(ellipse at center, var(--projects), transparent 66%);
+  overflow: clip;
+}
+
+.works-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--gutter) 4svh;
+}
+
+.works-heading h2 {
+  margin: 0;
+  font-size: clamp(3rem, 6.6vw, 9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+
+.works-heading sup {
+  vertical-align: top;
+  display: inline-block;
+  margin: 0.65em 0 0 0.65em;
+  font-size: 0.25em;
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  color: var(--primary-strong);
+}
+
+.mode {
+  display: flex;
+  gap: 24px;
+}
+
+.mode button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  padding: 12px 0;
+  background: transparent;
+  font-size: 0.95rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.24s;
+}
+
+.mode button[aria-pressed="true"],
+.mode button:hover {
+  color: var(--ink);
+}
+
+.mode button[aria-pressed="true"] svg {
+  color: var(--primary-strong);
+}
+
+.works-empty {
+  margin: auto;
+  color: var(--muted);
+}
+
+.collection {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.work {
+  position: relative;
+}
+
+.work-link {
+  display: flex;
+  align-items: center;
+}
+
+.work h3 {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2.75vw, 3.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.work-number {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-edit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  border-radius: 24px;
+  background: var(--bg);
+}
+
+.poster {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.poster-back,
+.poster img,
+.poster::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.poster-back {
+  display: grid;
+  align-content: end;
+  padding: 9%;
+  font-size: clamp(1rem, 2vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--projects), var(--night));
+}
+
+.poster img {
+  object-fit: cover;
+}
+
+.poster.is-missing .poster-back {
+  background: linear-gradient(transparent, var(--night)), url("../images/portfolio-hero-bg.webp") 72% center / cover;
+}
+
+.outside-view img,
+.is-gallery .work:not(.is-visible) {
+  display: none;
+}
+
+.poster::after {
+  content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.catalog:not(.is-gallery) .collection {
+  margin: 20px var(--gutter) 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.catalog:not(.is-gallery) .work {
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.catalog:not(.is-gallery) .work-edit {
+  position: static;
+}
+
+.catalog:not(.is-gallery) .work-link {
+  gap: 3vw;
+  padding: 22px 0;
+  flex: 1;
+  transition: color 0.35s, transform 0.4s var(--ease);
+}
+
+.catalog:not(.is-gallery) .work-link:hover {
+  transform: translateX(0.45vw);
+  color: var(--primary-strong);
+}
+
+.catalog:not(.is-gallery) .poster {
+  width: clamp(46px, 5vw, 100px);
+}
+
+.catalog:not(.is-gallery) .poster-back {
+  font-size: 0;
+}
+
+.work-link svg {
+  font-size: clamp(1.6rem, 3vw, 4rem);
+  margin-left: auto;
+}
+
+.is-gallery {
+  margin-block: auto;
+}
+
+.is-gallery .collection {
+  display: grid;
+  place-items: center;
+  position: relative;
+  height: calc(var(--poster-width) * 1.25);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.is-gallery .work {
+  position: absolute;
+  width: var(--poster-width);
+  transform: perspective(1300px) translateX(var(--x)) translateZ(var(--z)) rotateY(var(--angle));
+}
+
+.is-gallery .work:not(.is-current) {
+  cursor: pointer;
+}
+
+.is-gallery .poster {
+  box-shadow: 0 14px 36px rgb(0 0 0 / 33%);
+}
+
+.is-gallery .poster::after {
+  background: linear-gradient(90deg, rgb(244 239 247 / 22%), transparent 3%, transparent 97%, rgb(17 13 22 / 20%)),
+    rgb(17 13 22 / var(--shade));
+}
+
+.is-gallery .work.is-current .poster {
+  transition: transform 0.52s var(--ease);
+}
+
+@media (hover: hover) {
+  .is-gallery:not(.is-dragging) .is-current .work-link:hover .poster {
+    transform: translateY(-7px);
+  }
+}
+
+.is-gallery .work h3,
+.is-gallery .work-number,
+.is-gallery .work-link svg,
+.is-gallery .work:not(.is-current) .work-edit {
+  display: none;
+}
+
+.is-gallery.is-dragging * {
+  cursor: grabbing;
+}
+
+.gallery-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: clamp(28px, 5svh, 64px) auto 0;
+  width: min(95%, 980px);
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.gallery-caption > div {
+  display: grid;
+  justify-items: center;
+  flex: 1;
+  gap: 9px;
+  padding: 0 20px;
+}
+
+.gallery-caption .eyebrow {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gallery-caption a {
+  font-size: clamp(1.4rem, 2.2vw, 3rem);
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  line-height: 1.13;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.gallery-caption a svg {
+  color: var(--primary-strong);
+}
+
+.gallery-caption div {
+  min-width: 0;
+}
+
+/* Sobre e contato */
+.biography {
+  background: var(--ink);
+  color: var(--night);
+}
+
+.bio-content {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  padding: max(116px, 10vw) var(--gutter);
+}
+
+.bio-content h2 {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 12px;
+  padding-top: 1em;
+}
+
+.bio-content h2::before {
+  background: var(--primary);
+  width: 1.65em;
+  height: 1.65em;
+}
+
+.bio-lead {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.3vw, 8rem);
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.bio-lead em {
+  color: var(--projects);
+  letter-spacing: -0.05em;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.bio-text {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4vw;
+  margin-top: 5vw;
+  font-size: clamp(1rem, 1.3vw, 1.6rem);
+  line-height: 1.55;
+  letter-spacing: -0.025em;
+}
+
+.bio-text p {
+  margin: 0;
+  max-width: 41ch;
+}
+
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: max(620px, 96svh);
+  padding: 10svh var(--gutter) 32px;
+  text-align: center;
+  color: var(--ink);
+  background: var(--night);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.about-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 13% 0 0;
+  mask-image: linear-gradient(transparent, black 30%, black 75%, transparent);
+}
+
+.about-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.contact-title {
+  font-size: 9.4vw;
+  letter-spacing: -0.061em;
+  line-height: 1;
+  align-self: center;
+  font-weight: 500;
+}
+
+.contact-title svg {
+  font-size: 0.95em;
+  color: var(--primary-strong);
+  stroke-width: 1.2;
+}
+
+.closing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  letter-spacing: -0.02em;
+}
+
+.closing nav,
+.closing a {
+  display: flex;
+  align-items: center;
+}
+
+.closing nav {
+  gap: 2vw;
+}
+
+.closing a {
+  gap: 6px;
+  padding: 12px 0;
+}
+
+.closing svg {
+  color: var(--primary-strong);
+}
+
+@media (min-aspect-ratio: 181/100) {
+  .landscape {
+    width: 100%;
+    height: 46.6vw;
+    top: calc(45svh - 16.3vw);
+  }
+}
+
+@media (min-aspect-ratio: 5/2) {
+  .landscape {
+    height: 100%;
+    top: 6%;
+  }
+
+  .landscape img {
+    object-fit: fill;
+  }
+
+  .ridge {
+    background-size: 100% 100%;
+  }
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .landscape {
+    width: 156.65svh;
+    height: 73%;
+  }
+
+  .summit h1 {
+    font-size: 14.6vw;
+  }
+
+  .works {
+    --poster-width: min(45vw, 41svh);
+  }
+}
+
+@media (max-width: 700px) {
+  .ridge {
+    background-image: url("../images/serra-hv-mobile.webp");
+  }
+
+  .summit-foot {
+    font-size: 0.8rem;
+  }
+
+  .explore {
+    gap: 10px;
+  }
+
+  .local-time {
+    font-size: 0.75rem;
+    gap: 5px;
+  }
+
+  .local-time svg {
+    width: 16px;
+  }
+
+  .works {
+    --poster-width: min(61vw, 44svh);
+    padding: 94px 0 8svh;
+    min-height: min(100svh, 175vw);
+  }
+
+  .works-heading {
+    padding-bottom: 6svh;
+  }
+
+  .works-heading h2 {
+    font-size: 12vw;
+  }
+
+  .works-heading sup {
+    margin-left: 0.4em;
+  }
+
+  .mode {
+    gap: 10px;
+  }
+
+  .mode button {
+    font-size: 0.75rem;
+    gap: 4px;
+  }
+
+  .mode svg {
+    width: 17px;
+  }
+
+  .gallery-caption {
+    width: 100%;
+    padding-inline: var(--gutter);
+  }
+
+  .gallery-caption > div {
+    padding-inline: 10px;
+  }
+
+  .gallery-caption a {
+    font-size: 1.24rem;
+  }
+
+  .bio-content {
+    grid-template-columns: 1fr;
+    padding: 92px var(--gutter) 80px;
+    gap: 36px;
+  }
+
+  .bio-lead {
+    font-size: 10.5vw;
+  }
+
+  .bio-text {
+    grid-template-columns: 1fr;
+    margin-top: 38px;
+    gap: 14px;
+  }
+
+  .closing {
+    flex-wrap: wrap;
+    font-size: 0.79rem;
+  }
+
+  .closing nav {
+    width: 100%;
+    justify-content: center;
+    gap: 25px;
+    order: -1;
+    padding-bottom: 15px;
+  }
+
+  .contact-title {
+    font-size: 16vw;
+    text-wrap: balance;
+    line-height: 0.92;
+  }
+
+  .contact {
+    min-height: max(660px, 90svh);
+    padding-top: 9svh;
+    padding-bottom: 12px;
+  }
+
+  .about-backdrop {
+    inset: 24% 0 4%;
+  }
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .summit-title {
+    bottom: 48%;
+  }
+
+  .summit-title p {
+    font-size: clamp(0.6rem, 2.5vw, 0.82rem);
+    gap: 1em;
+    margin-bottom: 2.8svh;
+  }
+
+  .summit h1 {
+    font-size: min(27vw, 15svh);
+    line-height: 1.01;
+    white-space: normal;
+  }
+
+  .summit h1 span {
+    display: block;
+  }
+
+  .landscape {
+    height: 72%;
+    width: max(154.5svh, 803px);
+  }
+}
+
+@media (max-width: 370px) {
+  .local-time svg,
+  .work-number {
+    display: none;
+  }
+}
+
+@media (max-height: 620px) and (orientation: landscape) {
+  .nav-shell {
+    padding-block: 5px;
+  }
+
+  .summit-title p {
+    margin-bottom: 14px;
+  }
+
+  .summit h1 {
+    font-size: min(13vw, 108px);
+  }
+
+  .landscape {
+    top: auto;
+    width: max(100%, 960px);
+    height: 86%;
+  }
+
+  .works {
+    --poster-width: 225px;
+  }
+}

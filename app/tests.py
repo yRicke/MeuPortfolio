@@ -208,42 +208,50 @@ class PortfolioViewTest(TestCase):
             url='https://example.com/',
         )
 
-    def test_home_exibe_galeria_horizontal_e_link_do_projeto(self):
+    def test_home_concentra_os_trabalhos_em_projetos(self):
         resposta = self.client.get(reverse('index'))
 
         self.assertEqual(resposta.status_code, 200)
-        self.assertContains(resposta, 'data-horizontal-section')
-        self.assertContains(resposta, 'data-project-card')
-        self.assertContains(resposta, 'project-card-label')
-        self.assertContains(resposta, 'cover-card-label')
-        self.assertContains(resposta, 'data-section-curtain')
+        for secao in ('inicio', 'projetos', 'sobre'):
+            self.assertContains(resposta, f'id="{secao}"', count=1)
+        self.assertContains(resposta, f'data-featured="{self.projeto.id}"')
+        self.assertContains(resposta, f'data-project-card="{self.projeto.id}"', count=1)
+        self.assertContains(resposta, 'data-mode="lista"')
+        self.assertNotContains(resposta, 'data-step=')
         self.assertContains(resposta, 'about-backdrop')
         self.assertContains(resposta, 'about-hv-bg-mobile.webp')
         self.assertContains(resposta, 'favicon.ico')
-        self.assertContains(resposta, 'favicon.png', count=2)
-        self.assertContains(resposta, 'projects-end-arrow')
+        self.assertContains(resposta, 'favicon-96x96.png')
         self.assertContains(
             resposta,
             'mailto:henriquevieiraperes@gmail.com?subject=Novo%20projeto',
         )
-        self.assertContains(
-            resposta,
-            'Entrar em contato para criar o próximo projeto',
-        )
-        self.assertContains(resposta, 'cover-art-link')
-        self.assertContains(
-            resposta,
-            f'Abrir projeto em destaque: {self.projeto.titulo}',
-        )
-        self.assertNotContains(resposta, '<i>↘</i>', html=True)
-        self.assertNotContains(resposta, 'data-about-system')
-        self.assertNotContains(resposta, 'data-theme-toggle')
-        self.assertNotContains(resposta, 'cover-facts')
-        self.assertContains(
-            resposta,
-            reverse('detalhe_projeto', args=[self.projeto.id]),
-        )
+        link = reverse('detalhe_projeto', args=[self.projeto.id])
+        self.assertContains(resposta, link, count=1)
+        html = resposta.content.decode()
+        self.assertLess(html.index('id="projetos"'), html.index(link))
+        self.assertLess(html.index(link), html.index('id="sobre"'))
         self.assertEqual(resposta.context['projeto_destaque'], self.projeto)
+
+    def test_galeria_exibe_projeto_sem_capa_e_respeita_destaque_e_ordem(self):
+        outro = Projeto.objects.create(titulo='Novo', descricao='Teste', ordem=1, destaque=True)
+        resposta = self.client.get(reverse('index'))
+        self.assertContains(resposta, f'data-featured="{outro.id}"')
+        self.assertContains(resposta, 'data-step=', count=2)
+        html = resposta.content.decode()
+        self.assertLess(
+            html.index(f'data-project-card="{self.projeto.id}"'),
+            html.index(f'data-project-card="{outro.id}"'),
+        )
+        detalhe = self.client.get(reverse('detalhe_projeto', args=[outro.id]))
+        self.assertContains(detalhe, f'?projeto={outro.id}#projetos')
+
+    def test_galeria_vazia_mantem_navegacao(self):
+        self.projeto.delete()
+        resposta = self.client.get(reverse('index'))
+        self.assertContains(resposta, 'Novos projetos estão a caminho.')
+        self.assertContains(resposta, 'id="sobre"')
+        self.assertNotContains(resposta, 'data-catalog')
 
     def test_pagina_exclusiva_exibe_dados_do_projeto(self):
         resposta = self.client.get(

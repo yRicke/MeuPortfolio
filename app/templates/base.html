@@ -7,24 +7,19 @@
     {% load static %}
     <title>{% block title %}Henrique Vieira — Portfólio{% endblock %}</title>
     <link rel="icon" href="{% static 'favicon.ico' %}" sizes="any">
-    <link rel="icon" href="{% static 'favicon.png' %}" type="image/png">
-    <link rel="apple-touch-icon" href="{% static 'favicon.png' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=2">
+    <link rel="icon" href="{% static 'favicon-96x96.png' %}" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="{% static 'apple-touch-icon.png' %}">
+    <link rel="preload" as="font" href="{% static 'fonts/geist-latin-wght-normal.woff2' %}" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}?v=4">
     {% block extra_head %}{% endblock %}
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
-    <script src="{% static 'js/site.js' %}?v=2" defer></script>
+    <script src="{% static 'js/site.js' %}?v=4" defer></script>
+    {% if user.is_authenticated %}
     <script src="{% static 'js/capa-dropzone.js' %}" defer></script>
     <script src="{% static 'js/galeria-upload.js' %}" defer></script>
+    {% endif %}
     {% block extra_scripts %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
-    <div class="page-transition" data-page-transition aria-hidden="true"></div>
-    {% block preloader %}{% endblock %}
     {% include "partials/nav.html" %}
 
     {% if messages %}
