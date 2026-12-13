@@ -447,57 +447,101 @@ html:has(.portfolio-page) {
 }
 
 .bio-content {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 1fr 3fr;
-  padding: max(116px, 10vw) var(--gutter);
+  align-content: center;
+  min-height: 100svh;
+  padding: clamp(122px, 13svh, 190px) var(--gutter) clamp(84px, 11svh, 160px);
+  overflow: hidden;
+}
+
+.bio-ink {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: blur(3px);
+  opacity: 0.55;
 }
 
 .bio-content h2 {
   display: flex;
+  gap: 24px;
   align-items: center;
-  align-self: start;
-  gap: 12px;
-  padding-top: 1em;
+  margin-bottom: clamp(40px, 5.5vw, 100px);
 }
 
-.bio-content h2::before {
+.bio-content h2::after {
   content: "";
-  display: inline-block;
-  clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
-  background: var(--primary);
-  width: 1.65em;
-  height: 1.65em;
+  flex: 1;
+  height: 1px;
+  background: rgb(61 48 74 / 24%);
+}
+
+.bio-layout {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  align-items: start;
+  gap: 5vw;
 }
 
 .bio-lead {
   margin: 0;
-  font-size: clamp(2.6rem, 5.3vw, 8rem);
-  letter-spacing: -0.06em;
+  font-size: min(5.65vw, 9.5rem);
+  letter-spacing: -0.065em;
   font-weight: 500;
-  line-height: 1.02;
-  text-wrap: balance;
+  line-height: 1.04;
+}
+
+.bio-lead span,
+.bio-lead em {
+  display: block;
 }
 
 .bio-lead em {
   color: var(--projects);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.055em;
   font-family: Georgia, serif;
   font-weight: 400;
 }
 
 .bio-text {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4vw;
-  margin-top: 5vw;
-  font-size: clamp(1rem, 1.3vw, 1.6rem);
-  line-height: 1.55;
-  letter-spacing: -0.025em;
+  gap: 1.45em;
+  padding-top: 0.4em;
+  font-size: clamp(1.04rem, 1.27vw, 1.65rem);
+  line-height: 1.6;
+  letter-spacing: -0.018em;
 }
 
 .bio-text p {
   margin: 0;
-  max-width: 41ch;
+  max-width: 49ch;
+  text-wrap: pretty;
+}
+
+.bio-text strong {
+  font-weight: 620;
+}
+
+@media (max-width: 1000px) {
+  .bio-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .bio-lead {
+    font-size: 8.8vw;
+  }
+
+  .bio-text {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 5vw;
+    padding-top: 0;
+  }
 }
 
 .contact {
@@ -674,19 +718,21 @@ html:has(.portfolio-page) {
   }
 
   .bio-content {
-    grid-template-columns: 1fr;
-    padding: 92px var(--gutter) 80px;
-    gap: 36px;
+    padding: 100px var(--gutter) 76px;
+  }
+
+  .bio-layout {
+    gap: 40px;
   }
 
   .bio-lead {
-    font-size: 10.5vw;
+    font-size: 9.5vw;
   }
 
   .bio-text {
     grid-template-columns: 1fr;
-    margin-top: 38px;
-    gap: 14px;
+    font-size: 1rem;
+    gap: 20px;
   }
 
   .closing {

@@ -6,12 +6,13 @@
 
 {% block extra_head %}
 <link rel="preload" as="font" href="{% static 'fonts/anton-latin-400-normal.woff2' %}" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{% static 'css/portfolio.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/portfolio.css' %}?v=3">
 <noscript><style>.outside-view img { display: block; }</style></noscript>
 {% endblock %}
 
 {% block extra_scripts %}
 <script src="{% static 'js/portfolio.js' %}?v=2" defer></script>
+<script src="{% static 'js/tinta.js' %}?v=1" defer></script>
 {% endblock %}
 
 {% block content %}
@@ -109,12 +110,17 @@
 
 <section class="portfolio-section biography" id="sobre" aria-labelledby="about-title">
     <div class="bio-content">
+        <canvas class="bio-ink" aria-hidden="true"></canvas>
         <h2 class="eyebrow" id="about-title">Sobre mim</h2>
-        <div>
-            <p class="bio-lead" data-reveal>Sou Henrique Vieira. Meu trabalho vai <em>da interface à robótica.</em></p>
+        <div class="bio-layout">
+            <p class="bio-lead" data-reveal>
+                Sou Henrique Vieira.
+                <span>Meu trabalho vai</span>
+                <em>da interface à robótica.</em>
+            </p>
             <div class="bio-text" data-reveal>
-                <p>Sou técnico em Desenvolvimento de Sistemas. Uso Django, APIs e bancos de dados para criar produtos como marketplaces, plataformas de ensino e sistemas de gestão.</p>
-                <p>Também tenho experiência em robótica competitiva. No Genius Embarcado, conectei um Arduino ao navegador para que cada jogador pudesse usar botões físicos durante a partida.</p>
+                <p>Curso <strong>Engenharia de Software</strong> e sou técnico em Desenvolvimento de Sistemas. Tenho experiência com Django, React, APIs e bancos de dados. Com essas tecnologias, desenvolvo marketplaces, plataformas de ensino, sistemas de gestão e ferramentas sob medida para resolver os problemas do seu projeto.</p>
+                <p>Tenho experiência em robótica competitiva na <strong>FIRST Tech Challenge (FTC)</strong> e já desenvolvi diversos projetos com Arduino e ESP32, integrando software e hardware.</p>
             </div>
         </div>
     </div>
